@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduStream | University Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --accent: #3b82f6;
+            --text: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 8%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .logo span { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(30, 41, 59, 0.85), rgba(30, 41, 59, 0.85)), 
+                        url('https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-secondary {
+            border: 2px solid white;
+            color: white;
+            padding: 0.8rem 2.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-left: 1rem;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+        .btn-secondary:hover { background: white; color: var(--dark); }
+
+        /* Features Section */
+        .features { padding: 6rem 8%; background: white; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 { font-size: 2.5rem; color: var(--dark); }
+        .section-header div { 
+            width: 60px; height: 4px; background: var(--primary); margin: 10px auto; 
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            padding: 2.5rem;
+            border: 1px solid #f1f5f9;
+            border-radius: 12px;
+            background: #fff;
+            transition: 0.4s;
+        }
+
+        .feature-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); 
+        }
+
+        .feature-card h3 { margin-bottom: 1rem; color: var(--dark); }
+
+        /* Portals Section */
+        .portal { padding: 6rem 8%; background: var(--light); text-align: center; }
+
+        .portal-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .portal-box {
+            background: white;
+            padding: 3.5rem 2rem;
+            width: 300px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border-top: 5px solid var(--primary);
+        }
+
+        .portal-box h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+
+        .portal-box button {
+            margin-top: 1.5rem;
+            padding: 0.7rem 2rem;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 700;
+            border-radius: 6px;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .portal-box button:hover { background: var(--primary); color: white; }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .btn-secondary { margin-left: 0; margin-top: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Edu<span>Stream</span></div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#portal">Portals</a></li>
+            <li><a href="#" class="btn-primary" style="padding: 0.5rem 1.2rem; color:white;">Support</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>The Future of Campus Management</h1>
+            <p>Streamline academic workflows, automate administrative tasks, and enhance the student experience with our all-in-one UMS platform.</p>
+            <div class="hero-btns">
+                <a href="#portal" class="btn-primary">Access Portal</a>
+                <a href="#features" class="btn-secondary">View Features</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="features">
+        <div class="section-header">
+            <h2>System Capabilities</h2>
+            <div></div>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Smart Attendance</h3>
+                <p>Real-time digital logs with automated alerts for low attendance thresholds and parent notifications.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Dynamic LMS</h3>
+                <p>Integrated Learning Management System for sharing resources, assignments, and interactive quizzes.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Financial Suite</h3>
+                <p>Secure online fee payment, automated invoicing, and transparent scholarship management.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portal" class="portal">
+        <div class="section-header">
+            <h2>Unified Access</h2>
+            <p>Choose your role to log into your personalized dashboard</p>
+        </div>
+        <div class="portal-container">
+            <div class="portal-box">
+                <h3>Student</h3>
+                <p>Grades, Schedule, Fees</p>
+                <button>Enter Portal</button>
+            </div>
+            <div class="portal-box">
+                <h3>Faculty</h3>
+                <p>Grading, Attendance, HR</p>
+                <button>Enter Portal</button>
+            </div>
+            <div class="portal-box">
+                <h3>Admin</h3>
+                <p>Systems & Security</p>
+                <button>Enter Portal</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 EduStream University Management Systems. Built for modern education.</p>
+    </footer>
+
+</body>
+</html>
